@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\M}{M_\infty}
+\newcommand{\Md}{M_\infty^\dagger}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Reff}{R_{\mathrm{eff}}}
+\newcommand{\dfpp}{d_{\mathrm{fpp}}}
+
+\title[Expected returns on the dual of Cauchy-type Boltzmann maps]{Expected returns and resistance for random walk on the dual of critical Boltzmann maps with Cauchy-type face degrees}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Md$ be the dual of the infinite critical Boltzmann bipartite planar map whose face weights satisfy $q_k\sim p_{\mathbf q}c_{\mathbf q}^{1-k}k^{-2}$, the Cauchy-type case studied by Budd, Curien and Marzouk, rooted at a face of degree two. Let $U_n$ be the number of visits of simple random walk to the root face up to time $n$. Averaging over the map and the walk, we prove $\limsup_{n}\E U_n/\log n\le 2/(\pi^2p_{\mathbf q})$. For non-generic weights of type $a\in(2,5/2)$ we prove $\E U_n=O(n^{(a-2)/(2a-3)})$. Consequently, the lower spectral dimension of $\Md$ seen from the root is almost surely at least $2$ in the first case and at least $2(a-1)/(2a-3)$ in the second. For the explicit weight sequence $q_k=6^{1-k}/((2k-1)(2k-3))$ we give a bound valid for every $n\ge3$, which rests on an inequality for the probabilities $\Pb_0(S_k=-1)$ of the underlying random walk. In the Cauchy-type case we also show that the effective resistance from the root face to the exterior of the hull of the dual ball of radius $r$ is at most $b\sqrt r$ with probability tending to one, for every $b>\sqrt2/(\pi p_{\mathbf q})$. The proofs combine an identity between the discounted Green function and an effective resistance with killing, the Lyons--Pemantle--Peres bound of effective resistance by expected first-passage time, and the uniform peeling of these maps. None of these bounds decides whether the walk is transient, which remains open for all $a\in[2,5/2)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Setting} Let $\mathbf q=(q_k)_{k\ge1}$ be a sequence of nonnegative weights and consider the Boltzmann measure on finite rooted bipartite planar maps which gives weight $\prod_f q_{\deg(f)/2}$ to a map, the product being over its faces. When $\mathbf q$ is admissible and critical there is an infinite one-ended random map $\M$, the local limit of large Boltzmann maps; we use the convention of Budd, Curien and Marzouk~\cite[Section~2.2]{BCM18} in which the root edge is unzipped into a root face $o$ of degree~$2$, and we write $\Pb$ for the law of $\M$, denoted $\Pb_\infty^{(1)}$ in~\cite{Bud16,BCM18,Cur23}. The dual graph $\Md$ has the faces of $\M$ as vertices and one edge across each edge of $\M$; it is a locally finite multigraph, possibly with loops, and the degree of a vertex $f$ of $\Md$ is the degree of the face $f$, loops being counted twice. Simple random walk $(X_m)_{m\ge0}$ on $\Md$ started at $o$ moves at each step across a uniformly chosen one of the $\deg(X_m)$ edge-sides of the current face. Let
+\[
+ U_n=\#\{0\le m\le n:\ X_m=o\}
+\]
+be the number of visits to the root face up to time $n$, counting time zero. We use $\Pb$ and $\E$ also for the joint law of the map, the walk and the auxiliary exponential variables introduced below, and $\Pb^M$, $\E^M$ for the conditional law and expectation given the map.
+
+Two classes of weights are considered. Following~\cite[(1)]{BCM18} we say that $\mathbf q$ is \emph{of Cauchy type} if it is admissible and critical and
+\begin{equation}\label{eq:cauchy}
+ q_k\sim p_{\mathbf q}\,c_{\mathbf q}^{1-k}\,k^{-2}\qquad(k\to\infty)
+\end{equation}
+for some constants $p_{\mathbf q},c_{\mathbf q}>0$; this is the case $a=2$. Following~\cite[(2)]{BC17} we say that $\mathbf q$ is \emph{of type $a\in(2,5/2)$} if it is admissible and critical and $q_k\sim c\,\kappa^{k-1}k^{-a}$ for some $c,\kappa>0$; this is the dilute phase. In this case $c_{\mathbf q}=1/\kappa$ in the definition of $\nu$ below. Whether simple random walk on $\Md$ is transient is open in both cases: it is Open question~1 of~\cite[p.~754]{BCM18} for $a=2$, the open question in~\cite[Section~1]{BC17} for $a\in(2,5/2)$, and Open Question~15.10 of~\cite{Cur23} for all $a\in[2,5/2)$. The results below are partial progress on this question and do not answer it.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:cauchy}
+If $\mathbf q$ is of Cauchy type, then
+\[
+ \limsup_{n\to\infty}\frac{\E U_n}{\log n}\le\frac{2}{\pi^2p_{\mathbf q}} .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:dilute}
+If $\mathbf q$ is of type $a\in(2,5/2)$, there is a constant $C=C_{\mathbf q}$ such that $\E U_n\le C\,n^{(a-2)/(2a-3)}$ for all $n\ge1$.
+\end{theorem}
+
+For a reversible random walk the return probabilities $p_{2n}(o,o)=\Pb^M_o(X_{2n}=o)$ are nonincreasing in $n$, and the lower spectral dimension seen from $o$ is $d_s^-=\liminf_{n}\,(-2\log p_{2n}(o,o)/\log n)$.
+
+\begin{corollary}\label{cor:spectral}
+If $\mathbf q$ is of Cauchy type, then for every $\delta>0$, almost surely $p_{2n}(o,o)\le 2n^{-1}(\log n)^{2+\delta}$ for all large $n$; in particular $d_s^-\ge2$ almost surely. If $\mathbf q$ is of type $a\in(2,5/2)$, then for every $\delta>0$, almost surely $p_{2n}(o,o)\le 2n^{-(a-1)/(2a-3)+\delta}$ for all large $n$; in particular $d_s^-\ge 2(a-1)/(2a-3)$ almost surely.
+\end{corollary}
+
+The explicit Cauchy-type sequence
+\begin{equation}\label{eq:explicit}
+ q_1=0,\qquad q_k=\frac{6^{1-k}}{(2k-1)(2k-3)}\quad(k\ge2),
+\end{equation}
+is the case $a=2$ of the family introduced by Ambj{\o}rn, Budd and Makeenko~\cite{ABM16} and shown to be admissible and critical in~\cite[Lemma~6.1, (57) and (58)]{BC17} (see also~\cite[(5.12) and (5.13)]{CurPeccot}); this particular sequence appears already in~\cite{Bud16} and is singled out in~\cite[p.~751]{BCM18}; it has $c_{\mathbf q}=6$ and $p_{\mathbf q}=1/4$, and the associated step distribution is $\nu(j)=1/(4j^2-1)$ for $j\ne0$, $\nu(0)=0$. Let $S$ be the random walk with steps of law $\nu$ and put $w_k=\Pb_0(S_k=-1)$.
+
+\begin{proposition}\label{prop:explicit}
+For the weights~\eqref{eq:explicit}, with $\gamma=\pi/2-1$ and $H_k=\sum_{j\le k}1/j$:
+\begin{enumerate}
+\item $w_k\le \dfrac{4}{\pi^2(k+1)}+c_0\gamma^k$ for every $k\ge1$, where $c_0=\big(2-\tfrac4\pi\sqrt{1-4/\pi^2}\big)/\pi<\tfrac13$;
+\item $\displaystyle\sum_{i=0}^{k-1}\E\Big[\frac1{2P_i}\Big]\le\frac4{\pi^2}H_k+\frac{\pi-2}{3(4-\pi)}$ for every $k\ge1$, where $(P_i)$ is the half-perimeter process of any peeling exploration of $\M$;
+\item $\E U_n\le 2\exp\!\big(\tfrac{4}{3\log n}\big)\Big[\dfrac4{\pi^2}\big(\log n+\log(1+\log n)+1\big)+1\Big]$ for every $n\ge3$.
+\end{enumerate}
+\end{proposition}
+
+The leading term in~(3) is $(8/\pi^2)\log n=2\log n/(\pi^2p_{\mathbf q})$, the constant of Theorem~\ref{thm:cauchy}. In the Cauchy-type case we also bound the resistance to the exterior of a hull. Let $\mathrm{Ball}_r$ be the set of vertices of $\Md$ at graph distance at most $r$ from $o$, let $H_r$ be its hull, obtained by adding the finite connected components of $\Md\setminus\mathrm{Ball}_r$, and let $\Ext_r=\Md\setminus H_r$, the unique infinite component. Give every edge of $\Md$ unit resistance and let $R_r$ be the effective resistance between $o$ and $\Ext_r$, with $\Ext_r$ wired to a single vertex.
+
+\begin{theorem}\label{thm:resistance}
+If $\mathbf q$ is of Cauchy type, then $\Pb(R_r>b\sqrt r)\to0$ as $r\to\infty$ for every $b>\sqrt2/(\pi p_{\mathbf q})$. On the event $\{R_r\le b\sqrt r\}$, simple random walk from $o$ exits $H_r$ before returning to $o$ with probability at least $1/(2b\sqrt r)$, and the expected number of visits to $o$ before exiting $H_r$, counting time zero, is at most $2b\sqrt r$. The same bound on resistance holds with $\Ext_r$ replaced by $\Md\setminus\mathrm{Ball}_r$.
+\end{theorem}
+
+For the weights~\eqref{eq:explicit} the threshold is $4\sqrt2/\pi$. Theorem~\ref{thm:resistance} is a statement in probability at each radius; the effective resistance from $o$ to infinity is the increasing limit of $R_r$, and nothing here controls it almost surely.
+
+\subsection{Prior work and what is new}
+Budd, Curien and Marzouk~\cite{BCM18} proved that in the Cauchy-type case the hull of the dual graph ball of radius $r$ has $\exp((3\pi/\sqrt2+o(1))\sqrt r)$ vertices~\cite[Theorem~A]{BCM18}, that the hull of the exponential first-passage ball of radius $t$ on $\Md$ has $\exp((\frac32\pi^2p_{\mathbf q}+o(1))t)$ vertices~\cite[Theorem~B]{BCM18}, with the corresponding perimeter statements in~\cite[Theorems~2 and~3]{BCM18}, and that the half-perimeter $P_n$ of a peeling exploration satisfies $\E[n/P_n]\to2/(\pi^2p_{\mathbf q})$~\cite[Remark~3]{BCM18}; Theorem~\ref{thm:resistance} is a corollary of their Theorems~A and~B combined with the inequality of Lyons, Pemantle and Peres~\cite[Theorem~2.1]{LPP99} that expected first-passage time with exponential passage times bounds effective resistance from above, and Theorem~\ref{thm:cauchy} uses their Remark~3. In the dense phase $a\in(3/2,2)$, Budd and Curien proved $\E[\dfpp(o,\infty)]<\infty$~\cite[Proposition~5.1]{BC17} and transience of $\Md$ by the method of random paths~\cite[Corollary~5.2]{BC17}; the identity $\E[1/P_n]=2\sum_{k>n}\Pb_1(S_k=0)/k$, which we use, is their Lemma~3.1~\cite{BC17} (also~\cite[Lemma~13.5]{Cur23}), and the polynomial bound on $\E[1/P_n]$ in the dilute phase is their (18). The coupling of the Eden model with uniform peeling is~\cite[Proposition~2.3]{BC17} (also~\cite[Proposition~13.2]{Cur23}). For the walk on $\Md$, Curien and Marzouk~\cite[Corollary~3]{CM20} showed that with high probability the first $n$ pioneer edges of the walk lie within dual distance $(1+o(1))(\log n)^2/(2\pi^2)$ of $o$ when $a=2$, and within distance of order $n^{(a-2)/(a-1)}$ when $a\in(2,5/2]$, and noted in~\cite[Section~1]{CM21} that transience of $\Md$ in the dilute phase is open. The primal map $\M$ is recurrent for all weights by Björnberg and Stefánsson~\cite[Theorem~1.2]{BS14}, through the criterion of Gurel-Gurevich and Nachmias~\cite{GGN13}; this does not apply to $\Md$, whose degrees are heavy-tailed (see the discussion after~\cite[Open Question~15.7]{Cur23}). Budzinski and Lehéricy~\cite{BL22} obtained logarithmic lower bounds on resistances for the uniform infinite half-plane map, and Kammerer~\cite{Kam25} computed graph and first-passage distances in large finite maps of Cauchy type. Kammerer~\cite{Kam24geod} obtained the scaling limit of first-passage geodesics on these maps, and Lee~\cite{Lee21} showed that unimodular limits of planar graphs have spectral dimension at most $2$ under moment conditions on the root degree, which fail for $\Md$ since its root degree is heavy-tailed. What is new here is the following: the bound of the discounted Green function of $\Md$ by the expected first-passage time with killing (Proposition~\ref{prop:green}) together with the count of edge incidences along the uniform peeling (Lemma~\ref{lem:degree}); the resulting bounds on $\E U_n$ in Theorems~\ref{thm:cauchy} and~\ref{thm:dilute}, which are quantitative bounds on returns of the walk on $\Md$ for $a\in[2,5/2)$; the lower bounds on the spectral dimension in Corollary~\ref{cor:spectral}; the inequality for $w_k$ and the bound valid for every $n$ in Proposition~\ref{prop:explicit}; and the bound $R_r=O_{\Pb}(\sqrt r)$ with the explicit threshold in Theorem~\ref{thm:resistance}, which improves the trivial bound $R_r\le r+1$. None of these statements implies transience or recurrence.
+
+\subsection{Method} Killing the walk with probability $1-z$ at each step turns the discounted Green function into $(1+\lambda)\deg(o)$ times an effective resistance to a cemetery attached to each vertex $v$ by conductance $\lambda\deg(v)$, where $z=1/(1+\lambda)$. The Lyons--Pemantle--Peres inequality bounds this resistance by the expected first-passage time to the cemetery, in which each vertex, once reached, is killed at rate $\lambda\deg(v)$. Along the uniform peeling, which explores first-passage hulls, the faces reached after $k$ steps carry at least $2k+2$ edge-sides, so the killing rate is at least $2\lambda(k+1)$ after the $k$-th jump, whose expected time is $\sum_{i<k}\E[1/(2P_i)]$. The asymptotics of $\E[1/P_i]$ then give the two theorems.
+
+\section{Peeling and the half-perimeter process}\label{sec:peeling}
+
+We recall what we use; see~\cite{Bud16,BCM18,BC17,Cur23} for details. A filled-in peeling exploration of $\M$ is an increasing sequence $(\bar e_i)_{i\ge0}$ of submaps, each with a single hole, with $\bar e_0$ the root face; $\bar e_{i+1}$ is obtained from $\bar e_i$ by peeling one edge of the boundary of the hole. Either the face on the other side of that edge is a new face of some degree $2m$, which is added (an event of type C), or the edge is identified with another edge of the boundary, which splits the hole into two, and the part not containing infinity is filled in (an event of type G). Let $P_i$ be the half-perimeter of the hole of $\bar e_i$; then $P_0=1$ because the root face has degree $2$~\cite[p.~758]{BCM18}. The step distribution $\nu$ on $\mathbb Z$ is $\nu(k)=q_{k+1}c_{\mathbf q}^k$ for $k\ge0$ and $\nu(k)=2W^{(-1-k)}c_{\mathbf q}^{k}$ for $k\le-1$, where $W^{(\ell)}$ is the partition function of Boltzmann maps with a root face of degree $2\ell$ and $W^{(0)}=1$, and
+\[
+ h^\uparrow(\ell)=2\ell\,h^\downarrow(\ell),\qquad h^\downarrow(\ell)=2^{-2\ell}\binom{2\ell}{\ell}\qquad(\ell\ge1),
+\]
+with $h^\uparrow=0$ on $\mathbb Z_{\le0}$, $h^\downarrow(0)=1$ and $h^\downarrow=0$ on $\mathbb Z_{<0}$; see~\cite[(3) and (4)]{BCM18} and~\cite[Section~3]{BC17}. Let $S$ be the random walk with steps of law $\nu$, write $\Pb_x$ for its law started at $x$, and let $S^\uparrow$ be its Doob $h^\uparrow$-transform, the walk conditioned to stay positive.
+
+\begin{lemma}[{Budd~\cite{Bud16}; \cite[Lemma~1]{BCM18}}]\label{lem:perimeter}
+For any peeling algorithm, $(P_i)_{i\ge0}$ has the law of $S^\uparrow$ started from $1$.
+\end{lemma}
+
+The Eden model on $\M$ is first-passage percolation on $\Md$ with independent weights $x_e$ of law $\mathrm{Exp}(1)$ on its edges; $\dfpp$ is the induced distance, extended to points of the edges as in~\cite[Section~13.1.1]{Cur23}. For $t\ge0$ let $\mathrm{Ball}^{\mathrm{fpp}}_t$ be the submap formed by the dual edges all of whose points are within $\dfpp$-distance $t$ of $o$, and let $\overline{\mathrm{Ball}}{}^{\mathrm{fpp}}_t$ be its hull.
+
+\begin{lemma}[{\cite[Proposition~2.3]{BC17}, \cite[Proposition~13.2]{Cur23}}]\label{lem:eden}
+There are jump times $0=T_0<T_1<\cdots$ such that $(\bar e_i)_{i\ge0}=(\overline{\mathrm{Ball}}{}^{\mathrm{fpp}}_{T_i})_{i\ge0}$ is a filled-in peeling exploration of $\M$ in which, conditionally on the past, the next edge to peel is uniform on the boundary of the hole, and $\bar e_{i+1}$ is obtained by peeling the boundary edge whose dual edge becomes fully explored at time $T_{i+1}$. Conditionally on $(\bar e_i)_{i\ge0}$, the increments $T_{i+1}-T_i$ are independent with law $\mathrm{Exp}(2P_i)$. In particular, for every $k\ge0$,
+\begin{equation}\label{eq:ETk}
+ \E\,T_k=\sum_{i=0}^{k-1}\E\Big[\frac{1}{2P_i}\Big].
+\end{equation}
+\end{lemma}
+
+Both references state the lemma for a fixed infinite one-ended map; averaging over $\M$ and applying Lemma~\ref{lem:perimeter} gives~\eqref{eq:ETk}. At an event of type C at step $i+1$ the dual edge that becomes fully explored at $T_{i+1}$ joins a face of $\bar e_i$ to the new face, so the new face is at $\dfpp$-distance at most $T_{i+1}$ from $o$.
+
+\begin{lemma}[{\cite[Lemma~3.1]{BC17}, \cite[Lemma~13.5]{Cur23}}]\label{lem:inverse}
+If $\mathbf q$ is critical, then for every $n\ge0$
+\[
+ \E\Big[\frac1{P_n}\Big]=2\sum_{k>n}\frac{\Pb_1(S_k=0)}{k}=2\sum_{k>n}\frac{w_k}{k},\qquad w_k=\Pb_0(S_k=-1).
+\]
+\end{lemma}
+
+\begin{proof}
+We recall the argument of~\cite{BC17}. Let $\tau=\inf\{i\ge1:S_i\le0\}$. Since $h^\uparrow(y)/y=2h^\downarrow(y)$ and $h^\uparrow(1)=1$, the definition of the $h^\uparrow$-transform gives $\E[1/P_n]=\sum_{y\ge1}y^{-1}h^\uparrow(y)\Pb_1(S_n=y,\tau>n)=2\E_1[h^\downarrow(S_n);\tau>n]$. The function $h^\downarrow$ is $\nu$-harmonic on $\mathbb Z_{\ge1}$~\cite[Section~3]{BC17}, so $h^\downarrow(S_{n\wedge\tau})$ is a martingale with values in $[0,1]$; the walk $S$ oscillates~\cite[Proposition~A]{BC17}, so $\tau<\infty$ almost surely, and optional stopping gives $\Pb_1(S_\tau=0)=h^\downarrow(1)=\frac12$ and $\E_1[h^\downarrow(S_n);\tau>n]=\Pb_1(S_\tau=0,\tau>n)$. It remains to show $\Pb_1(\tau=k,S_k=0)=\Pb_1(S_k=0)/k$. Given steps $\xi_1,\dots,\xi_k$ with sum $-1$ and partial sums $s_0=0,s_1,\dots,s_k=-1$, the cyclic shift starting after index $j$ has all its partial sums of order less than $k$ nonnegative if and only if $j$ is the first index in $\{0,\dots,k-1\}$ at which $\min_{0\le m<k}s_m$ is attained; so exactly one of the $k$ shifts does. The $k$ shifts have the same law, and the event $\{\tau=k,S_k=0\}$ under $\Pb_1$ is the event that the unshifted sequence is the good one; hence its probability is $\Pb_1(S_k=0)/k$.
+\end{proof}
+
+\begin{lemma}\label{lem:asymptotics}
+\begin{enumerate}
+\item If $\mathbf q$ is of Cauchy type, then $\E[n/P_n]\to2/(\pi^2p_{\mathbf q})$. Hence, as $k\to\infty$,
+\[
+ \sum_{i<k}\E\Big[\frac1{2P_i}\Big]=(1+o(1))\frac{\log k}{\pi^2p_{\mathbf q}} .
+\]
+\item If $\mathbf q$ is of type $a\in(2,5/2)$, there is $C$ with $\E[1/P_n]\le Cn^{-1/(a-1)}$ for all $n\ge1$, and hence $\sum_{i<k}\E[1/(2P_i)]\le\frac12+C'k^{(a-2)/(a-1)}$ for all $k\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is~\cite[Remark~3, (13) and (15)]{BCM18} (equations (12) and (14) in the arXiv version); the second statement follows from the first by summing $\E[1/(2P_i)]=(2i)^{-1}\E[i/P_i]$. For (2), the step law $\nu$ is in the domain of attraction of an $(a-1)$-stable law, and $n^{-1/(a-1)}S_n$ converges in distribution~\cite[Proposition~3.2 and its proof]{BC17}, and $\nu(-1)=2W^{(0)}c_{\mathbf q}^{-1}>0$ and $\nu(-2)=2W^{(1)}c_{\mathbf q}^{-2}>0$, so $\nu$ has span~$1$. Gnedenko's local limit theorem~\cite[Theorem~4.2.1]{IL71} gives $w_k=\Pb_0(S_k=-1)\le C_1k^{-1/(a-1)}$ for $k\ge1$, and Lemma~\ref{lem:inverse} gives $\E[1/P_n]\le2C_1\sum_{k>n}k^{-1-1/(a-1)}\le2C_1(a-1)n^{-1/(a-1)}$; this is~\cite[(18)]{BC17}. Summing, with $\beta=(a-2)/(a-1)$ and $\sum_{1\le i<k}i^{\beta-1}\le k^\beta/\beta$, gives the second statement.
+\end{proof}
+
+\section{The discounted Green function and killed first passage}\label{sec:green}
+
+In this section $G$ is a fixed connected, locally finite multigraph with loops allowed, and $o$ is a vertex of $G$. The degree counts loops twice, and simple random walk chooses one of the $\deg(v)$ edge-sides at $v$ uniformly; it is reversible with respect to $\deg$. For $\lambda>0$ let $z=1/(1+\lambda)$ and
+\[
+ G_z(o,o)=\sum_{m\ge0}z^m\,\Pb_o(X_m=o).
+\]
+Let $(x_e)$ be independent $\mathrm{Exp}(1)$ variables on the edges, let $(\kappa_v)$ be independent variables with $\kappa_v\sim\mathrm{Exp}(\lambda\deg(v))$, independent of $(x_e)$, let $d(o,v)$ be the first-passage distance for the weights $(x_e)$, and put
+\[
+ T_\lambda=\inf_{v}\big(d(o,v)+\kappa_v\big).
+\]
+Equivalently, first-passage percolation spreads from $o$, and each vertex $v$, once reached, is killed after an independent $\mathrm{Exp}(\lambda\deg(v))$ time; $T_\lambda$ is the first killing time.
+
+\begin{proposition}\label{prop:green}
+$G_z(o,o)\le(1+\lambda)\deg(o)\,\E[T_\lambda]$.
+\end{proposition}
+
+\begin{proof}
+Fix $N\ge1$ and let $B_N$ be the finite set of vertices at graph distance at most $N$ from $o$. Consider the finite network $\Gamma_N$ on $B_N\cup\{\Delta\}$ with the following unit-conductance edges: every edge of $G$ with both endpoints in $B_N$ (loops included), and, for every edge of $G$ from $v\in B_N$ to a vertex outside $B_N$, an edge from $v$ to $\Delta$; in addition, for each $v\in B_N$, an edge from $v$ to $\Delta$ of conductance $\lambda\deg(v)$. The total conductance at $v\in B_N$ is $\pi(v)=(1+\lambda)\deg(v)$, a loop contributing twice. The network random walk on $\Gamma_N$ started at $o$ and absorbed at $\Delta$ can be realised from the simple random walk on $G$ by killing it independently with probability $1-z$ before each step and absorbing it when it leaves $B_N$: from $v\in B_N$ it moves to $w\in B_N$ with probability $z\,a(v,w)/\deg(v)=a(v,w)/\pi(v)$, where $a(v,w)$ is the number of edge-sides at $v$ leading to $w$. Hence the expected number $V_N$ of visits to $o$ before absorption, counting time zero, is
+\[
+ V_N=\sum_{m\ge0}z^m\,\Pb_o(X_m=o,\ m<\sigma_N),
+\]
+where $\sigma_N$ is the exit time of $B_N$. Since $\sigma_N>N$, we have $\sum_{m\le N}z^m\Pb_o(X_m=o)\le V_N\le G_z(o,o)$, so $V_N\to G_z(o,o)$. The number of visits to $o$ before absorption is geometric with success probability $\Pb_o(\tau_\Delta<\tau_o^+)$, and $\Pb_o(\tau_\Delta<\tau_o^+)=1/(\pi(o)\Reff(o\leftrightarrow\Delta;\Gamma_N))$ by~\cite[(2.4)]{LP16}, whose derivation is unchanged in the presence of loops. Therefore
+\[
+ V_N=(1+\lambda)\deg(o)\,\Reff(o\leftrightarrow\Delta;\Gamma_N).
+\]
+Give each unit edge of $\Gamma_N$ the weight $x_e$ of the corresponding edge of $G$ and the killing edge at $v$ the weight $\kappa_v$; these are independent exponential variables whose means are the resistances of the edges. Parallel edges can be merged without changing either the effective resistance or the law of the first-passage time, because conductances add and the minimum of independent exponential variables is exponential with the sum of the rates; loops play no role in either. The theorem of Lyons, Pemantle and Peres~\cite[Theorem~2.1]{LPP99} gives $\Reff(o\leftrightarrow\Delta;\Gamma_N)\le\E[\mathrm{Time}_N]$, where $\mathrm{Time}_N$ is the first-passage time from $o$ to $\Delta$ in $\Gamma_N$. Finally $\mathrm{Time}_N\le T_\lambda$: for a vertex $v$ and a path $\gamma$ from $o$ to $v$ in $G$, if $\gamma$ stays in $B_N$ then $\gamma$ followed by the killing edge of $v$ is a path to $\Delta$ in $\Gamma_N$ of the same weight $\sum_{e\in\gamma}x_e+\kappa_v$, and otherwise the part of $\gamma$ up to its first edge leaving $B_N$ is a path to $\Delta$ of smaller weight. Combining, $V_N\le(1+\lambda)\deg(o)\E[T_\lambda]$, and letting $N\to\infty$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:killtail}
+Let $D(s)=\sum_{v:\,d(o,v)\le s}\deg(v)$. For every $s\ge0$ that is a function of $(x_e)$,
+\[
+ \E\big[T_\lambda\,\big|\,(x_e)\big]\le s+\frac{1}{\lambda D(s)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Given $(x_e)$, for $t\ge s$ the event $\{T_\lambda>t\}$ is contained in $\{\kappa_v>t-s\text{ for all }v\text{ with }d(o,v)\le s\}$, whose conditional probability is $\exp(-\lambda D(s)(t-s))$. Integrating $\Pb(T_\lambda>t\mid(x_e))\le1$ over $[0,s]$ and this bound over $(s,\infty)$ gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:green-check}
+The identity $G_z(o,o)=(1+\lambda)\deg(o)R_\lambda$, the inequality $R_\lambda\le\E T_\lambda$ and the bound of Lemma~\ref{lem:killtail} with $s$ the $j$-th infection time (in expectation, for every $j$) were checked in exact rational arithmetic on $40$ random connected multigraphs with at most six vertices, $63$ of the $120$ cases containing loops, for $\lambda\in\{1/10,1/2,3\}$, by \nolinkurl{code/check_killed_fpp.py}; the output is \nolinkurl{data/killed-fpp.tsv}. The script \nolinkurl{code/check_green.py} performs the same check of the identity on two graphs and reproduces \nolinkurl{data/green-checks.tsv}.
+\end{remark}
+
+\section{Killed first passage on the dual map}\label{sec:killed}
+
+We return to $\Md$ and apply Section~\ref{sec:green} conditionally on the map, with the Eden weights of Lemma~\ref{lem:eden} as $(x_e)$.
+
+\begin{lemma}\label{lem:degree}
+Let $D_k$ be the sum of the degrees of the root face and of the new faces revealed by the events of type C among the first $k$ steps of a filled-in peeling exploration of $\M$. Then
+\[
+ D_k=2P_k+2k+2\Sigma_k\ge2k+2,
+\]
+where $\Sigma_k\ge0$ is the sum of the half-perimeters of the holes filled in during the first $k$ steps.
+\end{lemma}
+
+\begin{proof}
+At $k=0$ we have $D_0=2=2P_0$. An event of type C revealing a face of degree $2m$ increases $D$ by $2m$ and the perimeter $2P$ by $2m-2$, since the peeled edge is glued to one side of the new face and the other $2m-1$ sides join the boundary. An event of type G filling in a hole of half-perimeter $\ell$ leaves $D$ unchanged and decreases $2P$ by $2\ell+2$, the peeled edge and the edge it is identified with leaving the boundary. In both cases $D-2P$ increases by $2$ plus twice the half-perimeter filled in, which gives the identity; the inequality follows from $P_k\ge1$.
+\end{proof}
+
+\begin{proposition}\label{prop:master}
+Let $\mathbf q$ be admissible and critical. For all $n\ge0$, $\lambda>0$ and $k\ge0$,
+\[
+ \E U_n\le 2(1+\lambda)^{n+1}\Big[\sum_{i=0}^{k-1}\E\Big[\frac1{2P_i}\Big]+\frac1{2\lambda(k+1)}\Big].
+\]
+\end{proposition}
+
+\begin{proof}
+Let $z=1/(1+\lambda)$. Given the map, $\E^M U_n=\sum_{m\le n}\Pb^M_o(X_m=o)\le z^{-n}G_z(o,o)$, and Proposition~\ref{prop:green} with $\deg(o)=2$ gives $\E^MU_n\le2(1+\lambda)^{n+1}\E^M[T_\lambda]$. Let $T_k$ be the $k$-th jump time of Lemma~\ref{lem:eden}. The root face and every face revealed by an event of type C among the first $k$ steps are at $\dfpp$-distance at most $T_k$ from $o$, and these faces are distinct, so $D(T_k)\ge D_k\ge2k+2$ by Lemma~\ref{lem:degree}. Lemma~\ref{lem:killtail} with $s=T_k$ gives $\E^M[T_\lambda]\le\E^M[T_k]+1/(2\lambda(k+1))$. Taking expectations over the map and using~\eqref{eq:ETk} proves the claim.
+\end{proof}
+
+\begin{remark}\label{rem:dense}
+Proposition~\ref{prop:master} holds for every critical $\mathbf q$. In the dense phase $a\in(3/2,2)$ the series $\sum_{i\ge0}\E[1/(2P_i)]$ equals $\E_1[N_0]<\infty$ by Lemma~\ref{lem:inverse}, where $N_0$ is the number of visits of $S$ to $0$~\cite[Proposition~5.1]{BC17}. Letting $k\to\infty$ and then $\lambda\downarrow0$ in Proposition~\ref{prop:master} gives $\E U_n\le2\E_1[N_0]$ for every $n$, so the expected total number of visits to $o$ is finite. This recovers the transience of $\Md$ in the dense phase~\cite[Corollary~5.2]{BC17}, with a bound on the expected number of returns. When $a\ge2$ the sum diverges, and the method gives only the growth bounds below.
+\end{remark}
+
+\section{Proofs of the bounds on returns}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cauchy}]
+Fix $\varepsilon\in(0,1)$ and apply Proposition~\ref{prop:master} with $\lambda=\varepsilon/n$ and $k=n$. Then $(1+\lambda)^{n+1}\le e^{\varepsilon}(1+\varepsilon/n)$, $1/(2\lambda(n+1))\le1/(2\varepsilon)$, and by Lemma~\ref{lem:asymptotics}(1) the sum is $(1+o(1))\log n/(\pi^2p_{\mathbf q})$. Hence $\limsup_n\E U_n/\log n\le2e^\varepsilon/(\pi^2p_{\mathbf q})$, and $\varepsilon\downarrow0$ gives the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dilute}]
+Let $\theta=(a-1)/(2a-3)$, so that $1-\theta=(a-2)/(2a-3)$ and $\theta(a-2)/(a-1)=(a-2)/(2a-3)$. Apply Proposition~\ref{prop:master} with $\lambda=1/n$ and $k=\lceil n^\theta\rceil\le2n^\theta$. Then $(1+1/n)^{n+1}\le4$, Lemma~\ref{lem:asymptotics}(2) bounds the sum by $\frac12+C'2^{(a-2)/(a-1)}n^{(a-2)/(2a-3)}$, and $1/(2\lambda(k+1))\le n^{1-\theta}/2=n^{(a-2)/(2a-3)}/2$. This gives $\E U_n\le C n^{(a-2)/(2a-3)}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spectral}]
+Let $P$ be the transition operator of the walk, a self-adjoint contraction of $\ell^2(\deg)$. Then $p_{2m}(o,o)=\|P^m\mathbf 1_o\|^2/\deg(o)$ is nonincreasing in $m$, so $(n+1)p_{2n}(o,o)\le\sum_{m\le n}p_{2m}(o,o)\le\E^MU_{2n}$ and $\E[p_{2n}(o,o)]\le\E U_{2n}/(n+1)$. In the Cauchy-type case Theorem~\ref{thm:cauchy} gives $\E[p_{2n}(o,o)]\le Cn^{-1}\log n$ for $n\ge2$. With $n_j=2^j$ and Markov's inequality,
+\[
+ \Pb\big(p_{2n_j}(o,o)>n_j^{-1}(\log n_j)^{2+\delta}\big)\le C(\log n_j)^{-1-\delta}=C(j\log2)^{-1-\delta},
+\]
+which is summable, so by the Borel--Cantelli lemma almost surely $p_{2n_j}(o,o)\le n_j^{-1}(\log n_j)^{2+\delta}$ for all large $j$. For $n_j\le n<n_{j+1}$ monotonicity gives $p_{2n}(o,o)\le p_{2n_j}(o,o)\le2n^{-1}(\log n)^{2+\delta}$. The dilute case is identical, with $\E[p_{2n}(o,o)]\le Cn^{-(a-1)/(2a-3)}$ from Theorem~\ref{thm:dilute} and the threshold $n_j^{-(a-1)/(2a-3)+\delta}$, for which the probabilities are at most $C2^{-j\delta}$.
+\end{proof}
+
+At $a=2$ the bound of Corollary~\ref{cor:spectral} sits at the borderline of transience: $\sum_n p_{2n}(o,o)<\infty$ would follow from $p_{2n}(o,o)\le n^{-1-\delta}$, but not from $p_{2n}(o,o)\le n^{-1}(\log n)^{2+\delta}$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:explicit}]
+(1) Since $|\sin x|=\frac2\pi-\frac4\pi\sum_{j\ge1}\cos(2jx)/(4j^2-1)$ for all real $x$, the characteristic function of $\nu$ is
+\[
+ \varphi(\theta)=\sum_{j\ne0}\frac{e^{ij\theta}}{4j^2-1}=1-\frac\pi2\Big|\sin\frac\theta2\Big|,
+\]
+and Fourier inversion gives $w_k=\frac1{2\pi}\int_{-\pi}^{\pi}\varphi(\theta)^ke^{i\theta}\,d\theta=\frac1\pi\int_0^\pi\varphi(\theta)^k\cos\theta\,d\theta$. Substitute $s=\sin(\theta/2)$:
+\[
+ w_k=\frac2\pi\int_0^1 f(s)\Big(1-\frac{\pi s}{2}\Big)^k ds,\qquad f(s)=\frac{1-2s^2}{\sqrt{1-s^2}} .
+\]
+Since $f'(s)=s(2s^2-3)(1-s^2)^{-3/2}<0$ on $(0,1)$, we have $f\le f(0)=1$. On $[0,2/\pi]$ the factor $(1-\pi s/2)^k$ is nonnegative, so this part of the integral is at most $\int_0^{2/\pi}(1-\pi s/2)^kds=\frac{2}{\pi(k+1)}$. On $[2/\pi,1]$ we have $|1-\pi s/2|\le\gamma$, so this part is at most $\gamma^k\int_{2/\pi}^1|f(s)|\,ds=\frac{\gamma^k}{2}\int_{\theta_0}^\pi|\cos\theta|\,d\theta=\frac{\gamma^k}{2}(2-\sin\theta_0)$, where $\theta_0=2\arcsin(2/\pi)<\pi/2$ and $\sin\theta_0=\frac4\pi\sqrt{1-4/\pi^2}$. Multiplying by $2/\pi$ gives~(1), and $c_0=0.32407\ldots<\frac13$.
+
+(2) By Lemma~\ref{lem:inverse}, $\sum_{i<k}\E[1/(2P_i)]=\sum_{i<k}\sum_{j>i}w_j/j=\sum_{j\le k}w_j+k\sum_{j>k}w_j/j$. Insert~(1) and $c_0<\frac13$. Since $\sum_{j\le k}\frac1{j+1}+k\sum_{j>k}\frac1{j(j+1)}=H_{k+1}-1+\frac k{k+1}=H_k$ and $\sum_{j\le k}\gamma^j+k\sum_{j>k}\gamma^j/j\le\sum_{j\ge1}\gamma^j=\gamma/(1-\gamma)$, the sum is at most $\frac4{\pi^2}H_k+\frac{\gamma}{3(1-\gamma)}$, and $\gamma/(1-\gamma)=(\pi-2)/(4-\pi)$.
+
+(3) Let $\ell=\log n\ge\log3>1$ and apply Proposition~\ref{prop:master} with $\lambda=1/(n\ell)$ and $k=\lceil n\ell\rceil$. Then $(1+\lambda)^{n+1}\le\exp((n+1)/(n\ell))\le\exp(4/(3\ell))$, $1/(2\lambda(k+1))<\frac12$, and $H_k\le1+\log k\le1+\log(n\ell+1)\le1+\ell+\log(1+\ell)$. By~(2) the bracket in Proposition~\ref{prop:master} is at most $\frac4{\pi^2}(\ell+\log(1+\ell)+1)+\frac{\pi-2}{3(4-\pi)}+\frac12$, and $\frac{\pi-2}{3(4-\pi)}+\frac12<1$.
+\end{proof}
+
+\begin{remark}\label{rem:endpoint-check}
+The quadrature values of $w_1$, $w_2$, $w_3$, $w_5$ and $w_8$, namely $0.333333$, $0.049816$, $0.136410$, $0.076947$ and $0.042825$, lie inside exact rational convolution enclosures (of width up to $1.2\times10^{-2}$), and the bound~(1) holds with margin about $0.49/k^3$ for large $k$, for example $1.8\times10^{-11}$ at $k=3000$; the bound is proved above for all $k$, and the table, computed for $k\le20000$, is \nolinkurl{data/endpoint-weights.tsv}, produced by \nolinkurl{code/check_endpoint.py}, which also checks the closed form of $\varphi$ against its Fourier series (\nolinkurl{data/charfun.tsv}). The same script compares $\E[1/P_n]$, computed directly from the $h^\uparrow$-transform truncated at level $700$, with $2\sum_{k>n}w_k/k$ for $n\le12$ (\nolinkurl{data/inverse-perimeter.tsv}), and tabulates $k\,\E[1/(2P_k)]$, which rises through $0.289$, $0.332$, $0.367$, $0.385$, $0.395$ at $k=3,5,10,20,39$ (each within $10^{-3}$) towards $4/\pi^2=0.405$, together with $\sum_{i<k}\E[1/(2P_i)]$ and the bound of~(2) (\nolinkurl{data/mean-eden-times.tsv}). The constants $c_0=0.3241$ and $(\pi-2)/(3(4-\pi))=0.4433$, and the bound of~(3) at $n=10^6$ (it equals $17.83$, against $(8/\pi^2)\log n=11.20$) are computed in \nolinkurl{code/check_constants.py}, output \nolinkurl{data/constants.tsv}; that script also checks that~\eqref{eq:explicit} agrees with Curien's formula~\cite[(5.12)]{CurPeccot} at $a=2$, that $\nu(k)=1/(4k^2-1)$ exactly, that $h^\uparrow$ is $\nu$-harmonic at $\ell=1,2,5,20$ to $10^{-8}$, and the admissibility and criticality equations $f_{\mathbf q}(3/2)=1/3$ and $(3/2)^2f'_{\mathbf q}(3/2)=1$ for $f_{\mathbf q}(x)=\sum_k\binom{2k-1}{k-1}q_kx^{k-1}$.
+\end{remark}
+
+\section{Resistance to the exterior of the hull}\label{sec:resistance}
+
+\begin{lemma}\label{lem:restart}
+Let $\Gamma$ be a finite connected multigraph with independent $\mathrm{Exp}(1)$ passage times on its edges, $o$ a vertex, $Z$ a set of vertices not containing $o$, and $T$ the first-passage time from $o$ to $Z$. If $t>0$ and $p=\Pb(T\le t)>0$, then $\E T\le t/p$.
+\end{lemma}
+
+\begin{proof}
+Assign to each edge an independent Poisson process of rate~$1$. Started from a set $I$ at time $u$, declare a vertex $v$ infected at time $u'\ge u$ if there are a path $v_0\in I,v_1,\dots,v_m=v$ along edges $e_1,\dots,e_m$ and times $u\le u_1<\dots<u_m\le u'$ with $u_j$ a point of the process of $e_j$. The infected set is nondecreasing in $I$. Started from $\{o\}$ at time $0$, it is a Markov process on sets in which each edge from the infected set to its complement adds its other endpoint at rate~$1$; by the memoryless property, so is the set $\{v:d(o,v)\le s\}$ of first-passage percolation, so both have the same law and $T$ is the hitting time of $Z$. At time $jt$, on $\{T>jt\}$ the infected set contains $o$, and by the Markov property and monotonicity $\Pb(T>(j+1)t\mid T>jt)\le1-p$. Hence $\Pb(T>jt)\le(1-p)^j$ and $\E T\le\sum_{j\ge0}t\,\Pb(T>jt)\le t/p$.
+\end{proof}
+
+\begin{remark}\label{rem:network-check}
+The script \nolinkurl{code/check_networks.py} computes, in exact arithmetic, the effective resistance $R$, the mean first-passage time $\E T$ and a lower bound for $\Pb(T\le1/m)$ ($m$ the number of edges) on five small networks: the path, four parallel edges, the diamond, a bridge multigraph and $K_5$, with $(R,\E T)=(3,3)$, $(1/4,1/4)$, $(1,5/4)$, $(20/17,89/64)$, $(2/5,25/48)$, and asserts $R\le\E T$ and $\E T\le t/\Pb(T\le t)$ at $t=1/m$. Rerunning it reproduces \nolinkurl{data/networks.tsv} exactly.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:resistance}]
+\emph{Constants and units.} By~\cite[Theorems~A and~B]{BCM18}, in probability,
+\[
+ \frac{\log|H_r|}{\sqrt r}\to A=\frac{3\pi}{\sqrt2},\qquad \frac{\log|\overline{\mathrm{Ball}}{}^{\mathrm{fpp}}_t|}{t}\to B=\frac32\pi^2p_{\mathbf q},
+\]
+where $|\cdot|$ is the number of vertices of the hull as a submap of $\Md$, that is, the number of faces of $\M$ it contains; this is the unit of the published statements~\cite[p.~752]{BCM18}, and by~\cite[Remark~1, p.~753, and Remark~2, p.~760]{BCM18} the same limits hold when faces of the hull (vertices of $\M$) are counted instead, which is the unit of the arXiv version. Only monotonicity of the count under inclusion of vertex sets is used below, and both limits are taken in the same unit. Then $A/B=\sqrt2/(\pi p_{\mathbf q})$.
+
+\emph{The first-passage hull leaves $H_r$.} Fix $A/B<c<b$, choose $\varepsilon>0$ with $(B-\varepsilon)c>A+\varepsilon$, and let $t=c\sqrt r$. Let $T=\inf\{\dfpp(o,f):f\in\Ext_r\}$. Suppose $T>t$. The vertices of $\mathrm{Ball}^{\mathrm{fpp}}_t$ are within $\dfpp$-distance $t$ of $o$, so they form a set $F\subset H_r$, which is finite. The set $\Ext_r$ is connected, infinite and disjoint from $F$, so it lies in the unique infinite component of $\Md\setminus F$ (unique because $\M$ is one-ended), and every finite component of $\Md\setminus F$ is disjoint from $\Ext_r$. Hence the hull $\overline{\mathrm{Ball}}{}^{\mathrm{fpp}}_t$ is contained in $H_r$ (here we use that the filled-in hull of~\cite{BCM18}, viewed in $\Md$, is $F$ together with the finite components of $\Md\setminus F$: a face of $\M$ outside the ball lies in a finite complementary region exactly when it lies in a finite component of $\Md\setminus F$) and $|\overline{\mathrm{Ball}}{}^{\mathrm{fpp}}_t|\le|H_r|$. By the union bound,
+\[
+ \Pb(T>t)\le\Pb\big(\log|H_r|\ge(A+\varepsilon)\sqrt r\big)+\Pb\big(\log|\overline{\mathrm{Ball}}{}^{\mathrm{fpp}}_t|\le(B-\varepsilon)t\big)\to0 .
+\]
+
+\emph{From passage time to resistance.} Given the map, the walk and the first-passage time up to $\Ext_r$ depend only on the finite network $\Gamma_r$ obtained from $H_r$ by identifying $\Ext_r$ with a single vertex $\star$ and deleting the edges inside $\Ext_r$; edges from $H_r$ to $\Ext_r$, including parallel ones, keep their own passage times, and $T$ is the first-passage time from $o$ to $\star$ in $\Gamma_r$. Let $p=\Pb(T\le t\mid\M)$. Then $\E[1-p]=\Pb(T>t)\to0$. By~\cite[Theorem~2.1]{LPP99} and Lemma~\ref{lem:restart}, on $\{p>0\}$,
+\[
+ R_r\le\E[T\mid\M]\le t/p=c\sqrt r/p .
+\]
+So $R_r>b\sqrt r$ forces $p<c/b$, and by Markov's inequality $\Pb(R_r>b\sqrt r)\le\Pb(1-p>1-c/b)\le\E[1-p]/(1-c/b)\to0$.
+
+\emph{Walk consequences.} By~\cite[(2.4)]{LP16}, $\Pb^M_o(\tau_{\Ext_r}<\tau_o^+)=1/(\deg(o)R_r)=1/(2R_r)$, and the number of visits to $o$ before $\tau_{\Ext_r}$, counting time zero, is geometric with mean $2R_r$. On $\{R_r\le b\sqrt r\}$ these are at least $1/(2b\sqrt r)$ and at most $2b\sqrt r$. Finally, $\Md\setminus\mathrm{Ball}_r$ contains $\Ext_r$, and shorting a larger set does not increase the effective resistance (Rayleigh monotonicity), so the resistance from $o$ to $\Md\setminus\mathrm{Ball}_r$ is at most $R_r$.
+\end{proof}
+
+\begin{remark}\label{rem:constants}
+For $p_{\mathbf q}=1/4$ the threshold is $A/B=4\sqrt2/\pi=1.800632632\ldots$, with $A=6.664324\ldots$ and $B=3.701102\ldots$; these values are computed by \nolinkurl{code/check_constants.py} (\nolinkurl{data/constants.tsv}).
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Transience at $a=2$ and in the dilute phase.} Is simple random walk on $\Md$ transient when $\mathbf q$ is of Cauchy type, or of type $a\in(2,5/2)$? This is~\cite[Open question~1]{BCM18} and~\cite[Open Question~15.10]{Cur23}, The proofs stop at the first-passage time: Proposition~\ref{prop:green} and Lemma~\ref{lem:restart} bound resistances by expected first-passage times, and for $a\ge2$ the first-passage distance from $o$ to infinity is almost surely infinite ($T_k\to\infty$ by~\cite[Proposition~3]{BCM18} for $a=2$ and~\cite[Proposition~4.1]{BC17} for $a\in(2,5/2)$), so every bound of the form $\Reff(o\leftrightarrow\infty)\le\E^M[\dfpp(o,\infty)]$ is void. A finite expected number of returns needs a unit flow to infinity of finite energy constructed differently, for instance one spread over many paths as in the random-path method of~\cite[Corollary~5.2]{BC17}.
+
+\item \emph{Lower bounds.} Is $\liminf_n\E U_n/\log n>0$ in the Cauchy-type case, and is the constant $2/(\pi^2p_{\mathbf q})$ of Theorem~\ref{thm:cauchy} attained? Our method gives only upper bounds, because the inequality of~\cite[Theorem~2.1]{LPP99} is one-sided; the reverse inequality with a factor $2$ is proved there only for planar duals of trees~\cite[(2.2)]{LPP99}. A lower bound on returns needs a lower bound on the killed resistance, for which Nash-Williams cutsets around the hulls are too weak since these have about $e^{\pi\sqrt{2r}}$ boundary edges~\cite[Theorem~3]{BCM18}. A positive answer would not decide transience by itself, since annealed expectations can diverge while the walk is almost surely transient.
+
+\item \emph{Quenched bounds.} Is $\E^M U_n\le C(\M)\log n$ almost surely in the Cauchy-type case, and can the factor $(\log n)^{2+\delta}$ in Corollary~\ref{cor:spectral} be replaced by $C(\M)\log n$? Corollary~\ref{cor:spectral} loses this factor in the Borel--Cantelli step because only the annealed bound is available. The proof is annealed at~\eqref{eq:ETk}: the law of the half-perimeter process is known only after averaging over the map (Lemma~\ref{lem:perimeter}), and given the map the exploration is not a Markov chain with an explicit law, so the law of $\E^M[T_k]$ is not explicit. Its size is controlled in $L^1(\Pb)$: \cite[Proposition~3]{BCM18} gives $\E|T_n/\log n-1/(\pi^2p_{\mathbf q})|\to0$, and by conditional Jensen $\E^M[T_n]/\log n\to1/(\pi^2p_{\mathbf q})$ in $L^1(\Pb)$. If Proposition~\ref{prop:green}, Lemma~\ref{lem:killtail} and Lemma~\ref{lem:degree} hold given the map with $\E^M[T_k]$ in place of $\E[T_k]$, this yields $\Pb(\E^MU_n\le(2/(\pi^2p_{\mathbf q})+\varepsilon)\log n)\to1$ for every $\varepsilon>0$; an almost sure statement would need in addition a rate in this $L^1$ convergence, summable along a geometric sequence of times, or a quenched law for the exploration.
+
+\item \emph{The exponent in the dilute phase.} Is the exponent $(a-2)/(2a-3)$ in Theorem~\ref{thm:dilute} optimal, and what is the spectral dimension of $\Md$ for $a\in(2,5/2)$? The proof balances $\E T_k$, which is of order $k^{(a-2)/(a-1)}$ by~\cite[(18)]{BC17}, against the killing term $1/(\lambda k)$. The count of revealed faces cannot be improved much: in Lemma~\ref{lem:degree} the term $2P_k$ is of order $k^{1/(a-1)}=o(k)$, and we expect $\Sigma_k$ to be of order $k$, since the jumps of the perimeter have finite mean when $a>2$. The bound could improve if the faces inside the filled-in holes, whose number is of order $k^{(a-1/2)/(a-1)}$~\cite[Theorem~3.6]{BC17}, were within first-passage distance of order $T_k$; otherwise the loss lies in Proposition~\ref{prop:green}, which replaces the walk by first passage to the cemetery. An improvement needs information on the walk beyond the first-passage hulls, for instance the volume and resistance growth of graph-distance balls rather than of their hulls, which~\cite[Section~1]{CM21} also identifies as missing.
+
+\item \emph{Almost sure and sharper resistance bounds at $a=2$.} Is $R_r=O(\sqrt r)$ almost surely, and is $R_r=O_{\Pb}(r^{\theta})$ for some $\theta<1/2$? The proof of Theorem~\ref{thm:resistance} bounds $R_r$ by the expected first-passage time from $o$ to $\Ext_r$, and the comparison of the volume growths in~\cite[Theorems~A and~B]{BCM18} only shows that this time is at most $c\sqrt r$ for $c>A/B$; an exponent below $1/2$ needs either a smaller passage time, which volume counts alone do not give, or a comparison other than~\cite[Theorem~2.1]{LPP99}. The theorem is also a statement in probability at each fixed $r$; an almost sure bound on the increasing sequence $(R_r)$ needs control of all radii simultaneously, which the convergence in probability in~\cite[Theorems~A and~B]{BCM18} does not give. A bounded sequence $(R_r)$ would mean transience, the first problem above.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:green-check}, \ref{rem:endpoint-check}, \ref{rem:network-check} and~\ref{rem:constants} are in the directory \nolinkurl{code/} accompanying this paper, and their outputs are in \nolinkurl{data/}. Each script runs with the Python~3 standard library in under 20 seconds; \nolinkurl{check_green.py} and \nolinkurl{check_networks.py} print their tables to standard output (redirect to the files in \nolinkurl{data/}), and \nolinkurl{check_green.py} must be run from \nolinkurl{code/} since it imports \nolinkurl{check_networks.py}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:cauchy}, \ref{thm:dilute} and~\ref{thm:resistance}, Corollary~\ref{cor:spectral}, Proposition~\ref{prop:explicit} and the programs \nolinkurl{check_networks.py} and \nolinkurl{check_green.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the other programs of the remarks. No proof assistant was used. The model, the peeling process and the results on it that the proofs use are due to Budd~\cite{Bud16}, Budd and Curien~\cite{BC17}, Budd, Curien and Marzouk~\cite{BCM18} and Curien~\cite{Cur23}, and the bound of effective resistance by first-passage time is due to Lyons, Pemantle and Peres~\cite{LPP99}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ABM16} J.~Ambj{\o}rn, T.~Budd and Y.~Makeenko, \emph{Generalized multicritical one-matrix models}, Nuclear Phys.\ B \textbf{913} (2016), 357--380. \url{https://doi.org/10.1016/j.nuclphysb.2016.09.013}
+
+\bibitem{Kam24geod} E.~Kammerer, \emph{Scaling limit of first passage percolation geodesics on planar maps}, arXiv:2412.02666.
+
+\bibitem{Lee21} J.~R.~Lee, \emph{Conformal growth rates and spectral geometry on distributional limits of graphs}, Ann.\ Probab.\ \textbf{49} (2021), 2671--2731. \url{https://doi.org/10.1214/20-AOP1480}
+
+\bibitem{BS14}
+J.~E.~Bj\"ornberg and S.~\"O.~Stef\'ansson,
+\emph{Recurrence of bipartite planar maps},
+Electron.\ J.\ Probab.\ \textbf{19} (2014), no.~31, 1--40. \url{https://doi.org/10.1214/EJP.v19-3102}
+
+\bibitem{Bud16}
+T.~Budd,
+\emph{The peeling process of infinite Boltzmann planar maps},
+Electron.\ J.\ Combin.\ \textbf{23} (2016), no.~1, Paper~1.28. \url{https://doi.org/10.37236/5428}
+
+\bibitem{BC17}
+T.~Budd and N.~Curien,
+\emph{Geometry of infinite planar maps with high degrees},
+Electron.\ J.\ Probab.\ \textbf{22} (2017), no.~35, 1--37. \url{https://doi.org/10.1214/17-EJP55}; arXiv:1602.01328v2.
+
+\bibitem{BCM18}
+T.~Budd, N.~Curien and C.~Marzouk,
+\emph{Infinite random planar maps related to Cauchy processes},
+J.\ \'Ec.\ polytech.\ Math.\ \textbf{5} (2018), 749--791. \url{https://doi.org/10.5802/jep.82}; arXiv:1704.05297.
+
+\bibitem{BL22}
+T.~Budzinski and T.~Leh\'ericy,
+\emph{Recurrence of the uniform infinite half-plane map via duality of resistances},
+Ann.\ Probab.\ \textbf{50} (2022), no.~5, 1725--1754. \url{https://doi.org/10.1214/21-AOP1539}
+
+\bibitem{CurPeccot}
+N.~Curien,
+\emph{Peeling random planar maps},
+preliminary lecture notes (Cours Peccot, Coll\`ege de France, 2016), \url{https://imo.universite-paris-saclay.fr/~nicolas.curien/cours/peccot.pdf}.
+
+\bibitem{Cur23}
+N.~Curien,
+\emph{Peeling Random Planar Maps},
+\'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XLIX -- 2019, Lecture Notes in Math.\ \textbf{2335}, Springer, Cham, 2023. \url{https://doi.org/10.1007/978-3-031-36854-7}
+
+\bibitem{CM20}
+N.~Curien and C.~Marzouk,
+\emph{Markovian explorations of random planar maps are roundish},
+Bull.\ Soc.\ Math.\ France \textbf{148} (2020), no.~4, 709--732. \url{https://doi.org/10.24033/bsmf.2821}; arXiv:1902.10624.
+
+\bibitem{CM21}
+N.~Curien and C.~Marzouk,
+\emph{Infinite stable Boltzmann planar maps are subdiffusive},
+Probab.\ Math.\ Phys.\ \textbf{2} (2021), no.~1, 1--26. \url{https://doi.org/10.2140/pmp.2021.2.1}
+
+\bibitem{GGN13}
+O.~Gurel-Gurevich and A.~Nachmias,
+\emph{Recurrence of planar graph limits},
+Ann.\ of Math.\ (2) \textbf{177} (2013), no.~2, 761--781. \url{https://doi.org/10.4007/annals.2013.177.2.10}
+
+\bibitem{IL71}
+I.~A.~Ibragimov and Yu.~V.~Linnik,
+\emph{Independent and Stationary Sequences of Random Variables},
+Wolters-Noordhoff, Groningen, 1971.
+
+\bibitem{Kam25}
+E.~Kammerer,
+\emph{On large $3/2$-stable maps},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~3, 1566--1602. \url{https://doi.org/10.1214/24-AIHP1469}
+
+\bibitem{LPP99}
+R.~Lyons, R.~Pemantle and Y.~Peres,
+\emph{Resistance bounds for first-passage percolation and maximum flow},
+J.\ Combin.\ Theory Ser.\ A \textbf{86} (1999), no.~1, 158--168. \url{https://doi.org/10.1006/jcta.1998.2930}
+
+\bibitem{LP16}
+R.~Lyons and Y.~Peres,
+\emph{Probability on Trees and Networks},
+Cambridge Series in Statistical and Probabilistic Mathematics~42, Cambridge University Press, New York, 2016.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

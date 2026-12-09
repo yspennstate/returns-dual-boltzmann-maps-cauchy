@@ -1,0 +1,6 @@
+network	R	E_T	P(T<=1/m)_lower_approx
+path	3	3	0.004817624
+parallel	1/4	1/4	0.632120559
+diamond	1	5/4	0.052295844
+bridge_multigraph	20/17	89/64	0.010493316
+complete	2/5	25/48	0.108536266

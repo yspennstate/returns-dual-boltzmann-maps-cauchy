@@ -1,0 +1,21 @@
+quantity	value
+A	6.66432440724
+B(p_q=1/4)	3.70110165041
+A/B	1.80063263231
+4sqrt2/pi	1.80063263231
+q_k matches Curien (5.12) at a=2, k=2..11	1
+sum_{k!=0} nu(k) (telescoping, exact)	1
+harmonic h_up at l=1: (sum+tail)/h_up(l)	1.00000000028
+harmonic h_up at l=2: (sum+tail)/h_up(l)	0.999999999938
+harmonic h_up at l=5: (sum+tail)/h_up(l)	0.999999999509
+harmonic h_up at l=20: (sum+tail)/h_up(l)	0.999999998647
+f_q(3/2) extrapolated	0.333333333333
+1 - 1/Z	0.333333333333
+Z^2 f_q'(3/2) extrapolated	1.00000000021
+n=3: general bound / closed form / (8/pi^2) log n	9.3353 / 14.4792 / 0.8905
+n=10: general bound / closed form / (8/pi^2) log n	7.7709 / 10.0734 / 1.8664
+n=100: general bound / closed form / (8/pi^2) log n	9.1175 / 10.6070 / 3.7328
+n=1000: general bound / closed form / (8/pi^2) log n	11.0045 / 12.2333 / 5.5992
+n=10000: general bound / closed form / (8/pi^2) log n	12.9526 / 14.0535 / 7.4656
+n=1000000: general bound / closed form / (8/pi^2) log n	16.8584 / 17.8348 / 11.1984
+n=1000000000: general bound / closed form / (8/pi^2) log n	22.6775 / 23.5723 / 16.7976
